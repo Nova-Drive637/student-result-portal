@@ -1,0 +1,4 @@
+*.zip
+.env
+Thumbs.db
+.DS_Store
