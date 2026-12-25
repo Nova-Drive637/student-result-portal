@@ -33,7 +33,7 @@ if (isset($_GET['edit'])) {
     $editing = $conn->query("SELECT * FROM subjects WHERE id = $id")->fetch_assoc();
 }
 
-$subjects = $conn->query("SELECT * FROM subjects ORDER BY id DESC");
+$subjects = $conn->query("SELECT * FROM subjects ORDER BY id ASC");
 ?>
 <?php include '../includes/header.php'; ?>
 
@@ -60,9 +60,10 @@ $subjects = $conn->query("SELECT * FROM subjects ORDER BY id DESC");
     <h3 style="margin-top:30px;">All Subjects</h3>
     <table>
         <tr><th>ID</th><th>Subject Name</th><th>Actions</th></tr>
+        <?php $sr = 1; ?>
         <?php while ($s = $subjects->fetch_assoc()): ?>
         <tr>
-            <td><?= $s['id'] ?></td>
+            <td><?= $sr++ ?></td>
             <td><?= htmlspecialchars($s['subject_name']) ?></td>
             <td>
                 <a href="?edit=<?= $s['id'] ?>">✏️ Edit</a> |

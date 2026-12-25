@@ -39,7 +39,7 @@ if (isset($_GET['edit'])) {
     $editing = $conn->query("SELECT * FROM students WHERE id = $id")->fetch_assoc();
 }
 
-$students = $conn->query("SELECT * FROM students ORDER BY id DESC");
+$students = $conn->query("SELECT * FROM students ORDER BY id ASC");
 ?>
 <?php include '../includes/header.php'; ?>
 
@@ -77,9 +77,10 @@ $students = $conn->query("SELECT * FROM students ORDER BY id DESC");
         <tr>
             <th>ID</th><th>Roll No</th><th>Name</th><th>Class</th><th>Semester</th><th>Actions</th>
         </tr>
+        <?php $sr = 1; ?>
         <?php while ($s = $students->fetch_assoc()): ?>
         <tr>
-            <td><?= $s['id'] ?></td>
+            <td><?= $sr++ ?></td>
             <td><?= htmlspecialchars($s['roll_no']) ?></td>
             <td><?= htmlspecialchars($s['name']) ?></td>
             <td><?= htmlspecialchars($s['class']) ?></td>
